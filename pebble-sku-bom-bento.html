@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pebble 唯一碼與 BOM｜便當店圖解 22:09 定案版</title>
+<style>
+:root{--id:#2563eb;--desc:#9333ea;--self:#db2777;--dict:#0891b2;--bom:#ea580c;--set:#16a34a;--warn:#dc2626;--ink:#1f2937;--mute:#6b7280;--bg:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 24px}
+.hero{background:#fff;border-radius:16px;padding:20px 24px;border-left:8px solid var(--ink);box-shadow:0 1px 3px #0001;font-size:18px}
+section{background:#fff;border-radius:16px;padding:20px 24px;margin-top:20px;box-shadow:0 1px 3px #0001;border-top:6px solid var(--c)}
+h2{margin:0 0 8px;display:flex;align-items:center;gap:10px;font-size:21px;color:var(--c)}
+.ic{font-size:30px;line-height:1}
+.tag{display:inline-block;padding:1px 10px;border-radius:999px;color:#fff;background:var(--c);font-size:13px;font-weight:700}
+code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-size:15px}
+.code{font-family:Consolas,monospace;font-size:20px;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.code span{padding:6px 12px;border-radius:8px;color:#fff;text-align:center}
+.code small{display:block;font-size:12px;font-family:inherit;opacity:.92}
+.recipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.chip{border:2px solid var(--c);border-radius:12px;padding:6px 12px;background:#fff}
+.chip.top{background:var(--c);color:#fff;font-weight:700}
+.op{font-size:22px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+.layers{display:grid;gap:10px;margin-top:10px}
+.layer{border-radius:12px;padding:12px 16px;color:#fff}
+.no{border:2px dashed var(--warn);border-radius:12px;padding:10px 16px;color:var(--warn);margin-top:10px;background:#fef2f2}
+.tip{border-left:4px solid var(--dict);background:#ecfeff;padding:10px 14px;border-radius:8px;margin-top:10px;font-size:15px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid #e5e7eb;text-align:left;vertical-align:top}
+th{background:#f1f5f9}
+.yes{color:var(--set);font-weight:700}.nope{color:var(--warn);font-weight:700}
+ol.key li{margin:8px 0;font-size:17px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:10px}
+.pair>div{border-radius:12px;padding:12px 16px;border:2px solid var(--c);background:#fff}
+.pair h3{margin:0 0 6px;font-size:17px;color:var(--c)}
+.tree{font-family:Consolas,"Noto Sans TC",monospace;font-size:14px;background:#f1f5f9;border-radius:10px;padding:10px 14px;white-space:pre-wrap;margin:8px 0 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px}
+</style>
+</head>
+<body><main>
+
+<h1>🍱 Pebble 唯一碼與 BOM，用便當店秒懂</h1>
+<p class="sub">大綠地內部說明｜<b>2026-12-02 晚間定案版（22:09）＋ 12/3 補充</b>｜對齊「Pebble品編（唯一碼(固定)+描述碼(彈性)）字典版Final」</p>
+
+<div class="hero">📒 <b>Pebble 就是一本會自己算庫存的帳本</b><br>
+每樣東西都有一張<b style="color:var(--id)">身分證（主品編）</b>，旁邊寫上<b style="color:var(--desc)">長相特徵（描述碼）</b>，再貼一張<b style="color:var(--self)">便利貼（小備註）</b>；賣掉組裝商品時，系統會照<b style="color:var(--bom)">食譜（BOM）</b>自動把裡面的零件扣掉</div>
+
+<section style="--c:var(--id)">
+<h2><span class="ic">🪪</span>1. 主品編（唯一碼）＝身分證字號</h2>
+<p><b>固定 8 碼：主材質／品類 2 碼 － 系列 3 碼 － 流水 3 碼</b></p>
+<div class="code">
+<span style="background:#1e40af">RM<small>材質／品類：羅馬傘</small></span>
+<span style="background:#2563eb">184<small>系列：威尼斯</small></span>
+<span style="background:#60a5fa">001<small>流水：系統自動發</small></span>
+</div>
+<ul>
+<li><b>流水碼統一 3 碼、只負責當唯一編號</b>，一出生就固定，不拿來硬背分類</li>
+<li><b>只要要分開算庫存的規格，就各自拿一個流水碼</b>（例如圓傘／方傘、有沒有 LED 燈條、不同尺寸或顏色）</li>
+<li><b>單一材質看材質，複合或功能品看品類</b>：一支傘同時有鋁、鐵、布，所以直接用傘型當 2 碼
+<br><code>RM</code> 羅馬傘　<code>CP</code> 中柱傘　<code>DH</code> 雙頭傘　<code>HU</code> 吊傘</li>
+<li><b>傘類系列碼放機型</b>：<code>184</code> 威尼斯、<code>185</code> 木紋傘、<code>186</code> 土耳其、<code>187</code> 丘比特、<code>188</code> 普通中柱傘、<code>189</code> 豪華中柱傘</li>
+</ul>
+<p>✅ 不管品名怎麼改、誰打單，查這張身分證都只會指向同一樣東西</p>
+</section>
+
+<section style="--c:var(--desc)">
+<h2><span class="ic">🧍</span>2. 描述碼（＝自編碼）＝長相特徵（單欄彈性填）</h2>
+<p>身分證看不出長相，所以旁邊用<b>同一個彈性欄位</b>寫外貌，有需要才填，不硬逼填滿固定格數</p>
+<p style="margin:8px 0 0">☂️ 威尼斯羅馬傘 <code>RM-184-001</code> 的描述碼：</p>
+<div class="code">
+<span style="background:#6b21a8">WH<small>顏色：桿子色白</small></span>
+<span style="background:#9333ea">2525<small>尺寸：250×250 cm</small></span>
+<span style="background:#a855f7">GFBE<small>version：GF 格梵居＋BE 米白傘布（BE 暫用，示意）</small></span>
+</div>
+<p style="margin:8px 0 0">🛋️ 吉賽爾單人沙發 <code>RP-009-001</code> 的描述碼 <code>CH-1P-JT01</code>：</p>
+<div class="code">
+<span style="background:#6b21a8">CH<small>顏色：骨架漆 香檳色</small></span>
+<span style="background:#9333ea">1P<small>尺寸：單人</small></span>
+<span style="background:#a855f7">JT01<small>version：JT 吉藤＋01 第 1 版</small></span>
+</div>
+<div style="background:#ecfdf5;border:1px solid #16a34a;border-radius:12px;padding:10px 14px;margin:10px 0">
+<b>✅ 12/3 定案：version＝供應商 2 碼＋顏色 2 碼</b>（D 寫法）<br>
+<b>描述碼可彈性填</b>，用到哪段寫哪段；供應商不另外放尾端，寫在 version 的前 2 碼<br>
+看不懂時這樣讀：<code>GFBE</code>＝<b>GF 格梵居＋BE 米白</b>（傘布色）；<code>GFRD</code>＝格梵居＋酒紅（客訂色也一樣寫法，RD 示意）；<code>JT01</code>＝吉藤＋第 1 版（沙發布色不進描述碼，所以後 2 碼放版次）<br>
+供應商 2 碼查「供應商碼字典」（例 <code>JT</code> 吉藤、<code>QT</code> 銓泰、<code>GF</code> 格梵居），顏色 2 碼查顏色碼字典
+</div>
+<table>
+<tr><th>項目</th><th>白話怎麼寫</th></tr>
+<tr><td>顏色</td><td><b>顏色段一律記「骨架／桿子」的顏色</b>（12/3 00:12 Jelena 拍板）：<br>🛋️ <b>沙發、椅子 → 骨架漆色</b>（例：吉賽爾香檳色 58A → <code>CH</code>）；<b>坐墊、抱枕布色不放進描述碼</b>，另外記在布號欄和色卡（例 <code>W2918-012</code>）<br>🧺 <b>藤編沙發例外 → 藤色</b>（大方向，例 深棕／淺鐵灰／卡其灰），因為藤編一眼看到的是藤，精準藤條型號寫製單規格<br>☂️ <b>傘 → 桿子顏色</b>，不寫傘布，因為傘布可以換（傘布色放 version）<br>🪵 木頭寫<b>上漆後的顏色</b>，跟鋁合金骨架漆色共用色碼表<br>為什麼：沙發和傘同一套邏輯，骨架／桿子是固定的身體，布是可以換的衣服；客人只換布時描述碼不用動<br>有新顏色再補碼，不用先亂編</td></tr>
+<tr><td>尺寸</td><td><b>照實際數字自由寫</b>，不限 3 碼：重量寫 <code>50KG</code>、單人寫 <code>1P</code><br>傘類固定 4 碼、每 2 碼一組、單位 10cm：300×400 寫 <code>3040</code>，250×250 寫 <code>2525</code></td></tr>
+<tr><td>version</td><td><b>供應商 2 碼＋顏色 2 碼</b>（12/3 定案）：傘＝供應商＋傘布色（例 <code>GFBE</code> 格梵居米白），客訂傘布也照寫（例 <code>GFRD</code> 格梵居酒紅）；沙發布色不進描述碼，後 2 碼放版次（例 <code>JT01</code>）<br><b>⚠️ 要問昱拓</b>：同一個品號底下常備列和客訂列會不會分開算庫存</td></tr>
+<tr><td>供應商</td><td><b>不再另外放描述碼尾端</b>，改記在 version 裡；另外 Pebble 產品主檔本來就有「主供應商」欄，實際規格庫存也有「供應商碼」欄</td></tr>
+</table>
+</section>
+
+<section style="--c:var(--self)">
+<h2><span class="ic">🏷️</span>3. 小備註、採購規格、採購單備註＝三種便利貼</h2>
+<div class="scroll"><table>
+<tr><th>便利貼</th><th>貼在哪</th><th>寫什麼</th></tr>
+<tr><td>📐 <b>採購規格／製單說明</b></td><td>產品 <code>基本資料</code> 頁籤（多行文字，開採購單<b>自動帶出</b>）</td><td><b>固定工法</b>：骨架漆色、藤號、坐墊／背枕／小抱枕／腰枕的布色與顆數、泡棉、焊接注意事項</td></tr>
+<tr><td>🏷️ <b>小備註</b></td><td>產品主檔</td><td>給同事看的提醒或工廠／客戶備註</td></tr>
+<tr><td>🧾 <b>客訂資訊＋採購單備註</b></td><td><b>業務寫銷售單時</b>就填在那一行（勾小訂製、填客訂色號、上傳色卡照）→ 採購開 PO <b>自動帶出</b></td><td><b>單次客訂</b>：指定換布色、多加綁帶加價、這次不要椅墊；加價可改當次採購單價，或掛一行客製加價費</td></tr>
+</table></div>
+<p class="note">為什麼業務要先填：客人跟業務講要什麼顏色，採購不會知道，所以要從訂單一路帶到 PO；單次客訂只跟那一張訂單和 PO 走，進貨時在「實際規格庫存」另開一列，<b>不改產品主檔</b>，才不會把標準品主檔洗爆；⚠️ <b>PO 列印目前一張圖都沒有</b>（實測），要請昱拓補上商品照＋色卡圖，工廠才不會看錯色號；另外還有獨立的「舊品號欄」單純查舊資料用，即將出清不續賣的舊品也不用硬編新系列</p>
+<div class="tip">🔗 <b>廠商品號、廠商品名也是必備</b>：每個產品的 <code>舊碼／廠商料號</code> 頁籤，同一品項可對多家供應商各存一列（廠商品號、廠商品名、單價、專屬備註），開採購單時工廠看到的是自己習慣的叫法</div>
+</section>
+
+<section style="--c:var(--dict)">
+<h2><span class="ic">📖</span>4. 品編對照表＝全公司的字典（共 26 碼、0 重複）</h2>
+<p><span class="tag">材質／品類</span> <span class="tag">系列</span> → 固定查字典　<span class="tag">顏色</span> <span class="tag">尺寸</span> → 彈性參考</p>
+<div class="scroll"><table>
+<tr><th>項目</th><th>最新定案</th></tr>
+<tr><td>木頭收斂成 3 個材質碼</td><td><code>OT</code> 戶外柚木（Outdoor Teak，取代舊 <code>ST</code>／<code>SU</code>；酸洗 <code>GT</code> 舊庫存賣完改走 <code>OT</code>）<br><code>IT</code> 室內柚木（Indoor Teak，整併 <code>FDT/FLT/DT/LT/CT</code>，木色放顏色碼；⚠️ 舊工業風前綴也叫 <code>IT</code>，只留在舊品號欄，別讀混）<br><code>MH</code> 桃花心木（Mahogany，整併 <code>DM/LM/CM</code>）</td></tr>
+<tr><td>傘座（零撞碼）</td><td><code>WT</code> 水箱　<code>CM</code> 水泥　<code>GR</code> 岩石（原 <code>ST</code> 已改 <code>GR</code>）<br><b>原本撞碼的 <code>ST</code> 正式退場不再使用</b></td></tr>
+<tr><td>備品與地毯</td><td><code>SP</code> 備品／零件類（非零售件，系列 <code>190</code> 防塵布、<code>191</code> Olefin花布、<code>192</code> 其他布種）<br><code>RG</code> 地毯屬於可上 Shopify 單賣的成品，不歸備品</td></tr>
+<tr><td>系列與欄位清理</td><td>「義式」以雲端母本現況為準：<code>104</code> 義式-藤編（<code>PR</code>）、<code>116</code> 義式-鐵件（<code>IR</code>），同名不同材質，兩碼都保留；對照表已刪除過時的 <code>5_待確認</code> 與台灣／印尼地區欄</td></tr>
+</table></div>
+</section>
+
+<section style="--c:var(--bom)">
+<h2><span class="ic">🧾</span>5. BOM＝組合商品的食譜</h2>
+<div class="recipe"><span class="chip top">🍱 雞腿便當</span><span class="op">＝</span><span class="chip">🍚 飯 1</span><span class="op">＋</span><span class="chip">🍗 雞腿 1</span><span class="op">＋</span><span class="chip">🥬 青菜 1</span></div>
+<div class="recipe"><span class="chip top">🛋️ 三人沙發（含墊）</span><span class="op">＝</span><span class="chip">🪵 印尼骨架 1</span><span class="op">＋</span><span class="chip">🟫 三人坐墊 1</span><span class="op">＋</span><span class="chip">☁️ 抱枕 3</span></div>
+<p>🛒 客人買 1 張沙發 → 系統自動扣掉骨架、坐墊、抱枕庫存，也算得出真實總成本</p>
+<p>📋 業務下單只會產生需求，<b>採購單統一由採購開</b></p>
+</section>
+
+<section style="--c:var(--set)">
+<h2><span class="ic">🧱</span>6. 什麼時候會用到「兩層 BOM」？</h2>
+<p>只有當<b>「套組裡面包到本身就需要組裝的家具」</b>，才會真的展開兩層；<b>現成單品綁套餐，只有一層</b></p>
+<div class="pair">
+<div style="--c:var(--set)">
+<h3>🎁 兩層：柚木庭院沙發五件組</h3>
+<div class="tree">柚木庭院沙發五件組
+ ├─ 三人沙發 ×1          ← 第 1 層
+ │   ├─ 印尼骨架 ×1      ← 第 2 層
+ │   ├─ 坐墊 ×1
+ │   └─ 抱枕 ×3
+ ├─ 單人沙發 ×2          ← 同樣再拆一層
+ ├─ 茶几 ×1              ← 現成單品
+ └─ 邊几 ×1              ← 現成單品</div>
+<p class="note">三人沙發自己就是要組裝的家具（骨架＋坐墊＋抱枕），所以套組展開後還要再拆一次</p>
+</div>
+<div style="--c:var(--bom)">
+<h3>☂️ 一層：傘＋傘座</h3>
+<div class="tree">傘＋傘座套餐
+ ├─ 羅馬傘 ×1            ← 現成單品，沒有 BOM
+ └─ 傘座 ×1              ← 現成單品，沒有 BOM</div>
+<p class="note">兩個子件都是現成單品，賣出時拆一次就結束，非常單純</p>
+</div>
+</div>
+<div class="no">🚫 <b>不能再往下拆第 3 層</b>：如果「坐墊」下面又拆成「布 2.5 碼＋泡棉＋拉鍊」，展開會變成 3 層超過系統上限，而且剪布有損耗電腦扣不準，所以做坐墊改走下面的「師傅倉」</div>
+</section>
+
+<section style="--c:var(--bom)">
+<h2><span class="ic">📦</span>6-1. 中國成品（銓泰、吉藤、明川、都麥、凡貝爾）：不建 BOM，一個品號</h2>
+<p>這些廠商整組做好送來，像外面叫來的現成便當：<b>不拆零件、不建 BOM，維持一個品號</b></p>
+<div class="pair">
+<div style="--c:var(--id)">
+<h3>📐 固定工法 → 產品「基本資料」</h3>
+<p>寫在<b>採購規格／製單說明</b>：骨架漆色、藤號、坐墊／背枕／小抱枕／腰枕布色與顆數、泡棉、焊接注意事項</p>
+</div>
+<div style="--c:var(--self)">
+<h3>🧾 單次客訂 → 銷售單填，帶到採購單</h3>
+<p>指定換布色、多加綁帶加價、這次不要椅墊：業務在銷售單那一行先填好（換布色要上傳色卡照），採購開 PO 自動帶出；加價可改當次單價，或掛一行客製加價費</p>
+</div>
+</div>
+<ul>
+<li>偶爾漏寄抱枕 → 走<b>待補件區</b></li>
+<li>偶爾老客單買替換布套 → 另開<b>配件品號</b>（或歸 <code>SP</code>）</li>
+<li>不為了偶發的異常，硬把主商品拆成 BOM</li>
+</ul>
+<div class="tip">🪵 <b>藤編家具的顏色</b>：描述碼只填人看得懂的大方向（深棕／淺鐵灰／卡其灰），工廠精準藤條型號（例 <code>YJ1197-3</code>、<code>AE803</code>）寫在採購規格欄，並對應布號／漆號字典</div>
+</section>
+
+<section style="--c:var(--warn)">
+<h2><span class="ic">🧊</span>7. 布做成坐墊、抱枕：師傅倉</h2>
+<p>就像中央廚房<b>先把雞腿滷好冰起來</b>，賣便當時直接拿滷好的雞腿裝盒，不會現場才拿生雞腿跟醬油來滷</p>
+<p><b>做法：把車縫師傅當成供應商，設一個專屬「師傅倉」</b></p>
+<div class="recipe"><span class="chip">🧵 布調撥到師傅倉</span><span class="op">→</span><span class="chip">✂️ 師傅車好</span><span class="op">→</span><span class="chip top">📦 坐墊／抱枕成品入庫</span><span class="op">→</span><span class="chip">✍️ 布依實際用量人工扣</span></div>
+<p>⚠️ 坐墊、抱枕的 BOM <b>不要再寫布料</b>，不然同一塊布會被重複扣兩次</p>
+<p class="note">銓泰、吉藤直接送來的整組成品不用經過師傅倉，也不需要建 BOM</p>
+</section>
+
+<section style="--c:var(--ink)">
+<h2><span class="ic">🗂️</span>8. 實務情境一眼分清楚（只看「要不要組」跟「扣不扣得準」）</h2>
+<p>每樣東西只要問兩個問題：</p>
+<ol>
+<li><b>要不要組？</b>整個買進來就能賣，還是要把幾樣東西湊起來才算一件商品</li>
+<li><b>扣不扣得準？</b>賣掉一件時，系統能不能照固定數量精準扣料（扣 1 個、3 個可以；布一次剪 2.3 米、下次 2.5 米就扣不準）</li>
+</ol>
+<div class="recipe">
+<span class="chip">不用組</span><span class="op">→</span><span class="chip top" style="--c:var(--warn)">一個品號，不建 BOM</span>
+</div>
+<div class="recipe">
+<span class="chip">要組＋扣得準</span><span class="op">→</span><span class="chip top" style="--c:var(--set)">建 BOM</span>
+</div>
+<div class="recipe">
+<span class="chip">要組＋扣不準</span><span class="op">→</span><span class="chip top" style="--c:var(--bom)">師傅倉，先做成品再人工扣</span>
+</div>
+<div class="scroll"><table>
+<tr><th>實務東西</th><th>便當店比喻</th><th>Pebble 怎麼建</th><th>為什麼這樣分</th></tr>
+<tr><td>📦 銓泰、吉藤、明川、都麥、凡貝爾送來的成品</td><td>外面叫來的現成便當</td><td class="nope">❌ 不用 BOM，一個品號</td><td>工廠整張做好連墊子一起裝箱送來，我們不拆、也不單賣它的骨架或坐墊；進 1 張賣 1 張，一個品號就夠，硬拆 BOM 反而要多管一堆不會單獨進出的零件<br><small>固定工法寫採購規格欄；單次客訂由業務在銷售單填、帶到 PO</small></td></tr>
+<tr><td>✂️ 師傅用布車的坐墊、抱枕</td><td>中央廚房先滷好的雞腿</td><td><b>師傅倉</b>：布出、成品入、人工扣布</td><td>布用「米」算，剪裁有損耗，這次 2.3 米、下次 2.5 米，電腦照固定用量一定扣不準；所以先讓坐墊做成成品入庫，布用多少由人工扣，帳才對得上</td></tr>
+<tr><td>🛋️ 印尼骨架＋師傅坐墊＋抱枕</td><td>便當＝飯＋滷好的雞腿</td><td class="yes">✅ BOM 一層</td><td>骨架從印尼來、坐墊從師傅倉來，各有庫存，出貨時才配成一張沙發；賣 1 張就各扣 1 個，數量固定扣得準，適合 BOM</td></tr>
+<tr><td>☂️ 傘＋傘座</td><td>便當＋飲料套餐</td><td class="yes">✅ 套組一層</td><td>傘和傘座都是買來就能直接賣的單品，套組只是綁在一起賣；賣出時拆一次，扣 1 把傘＋1 個傘座就結束</td></tr>
+<tr><td>🎁 柚木庭院沙發五件組</td><td>家庭號套餐，裡面的主餐還要自己組</td><td class="yes">✅ 兩層</td><td>套組裡的三人沙發自己也要組（骨架＋坐墊＋抱枕），所以拆兩次：套組先拆成沙發、茶几，沙發再拆成骨架、坐墊；系統最多兩層，這就是會用到第二層的情況</td></tr>
+<tr><td>🧵 布料、燈盤、零散傘骨</td><td>廚房食材，不單賣</td><td><code>SP</code> 備品／零件類</td><td>這些是做東西或維修用的材料，不單獨賣給客人，所以不跟一般商品混在一起，另外放 <code>SP</code> 管；系列分 <code>190</code> 防塵布、<code>191</code> Olefin花布、<code>192</code> 其他布種</td></tr>
+<tr><td>🎨 客訂改布色／改傘布色／改漆色</td><td>同一份便當，客人說「飯換成糙米」</td><td class="nope">❌ 0 層，不用 BOM</td><td>只是換顏色，商品本身沒有多出零件，不需要拆；業務在銷售單勾小訂製、填色號、上傳色卡 → 採購開 PO 自動帶出 → 進貨在實際規格庫存另開一列<br><small>⚠️ PO 列印目前沒有圖，要請昱拓補商品照＋色卡圖</small></td></tr>
+<tr><td>🟫 地毯</td><td>能單賣的小菜</td><td><code>RG</code> 成品</td><td>看起來像配件，但可以直接上 Shopify 單賣，所以算成品，不歸備品</td></tr>
+</table></div>
+</section>
+
+<section style="--c:var(--dict)">
+<h2><span class="ic">🙋</span>要請昱拓確認的系統能力</h2>
+<ul>
+<li>產品主檔必備：每個產品能存「廠商品號、廠商品名」一對多對照，以及「採購規格／製單說明」多行文字</li>
+<li>開採購單能不能<b>自動帶出</b>廠商品號、品名＋多行採購規格，並<b>列印含照片</b>的採購單（實測：PO 列印目前商品照、色卡圖都沒印）</li>
+<li>BOM 能不能掛費用型料件（車縫工資）、用量能不能填小數（例 0.6 米）</li>
+<li>加工單／領料在不在合約範圍</li>
+<li>同一個品號底下，描述碼不同的兩列（例：傘 <code>GFBE</code> 常備列和 <code>GFRD</code> 客訂列、沙發換坐墊布的客訂列），入庫後會不會<b>分開算庫存</b></li>
+</ul>
+</section>
+
+<section style="--c:var(--id)">
+<h2><span class="ic">📌</span>最後只記這三句就夠了</h2>
+<ol class="key">
+<li><span class="dot" style="--c:var(--id)"></span><b>主品編</b>是 8 碼身分證，<b>描述碼</b>彈性寫長相（顏色－尺寸－version（供應商 2 碼＋顏色 2 碼），供應商記在 version 裡），<b>採購規格</b>寫固定工法，<b>單次客訂</b>由業務在銷售單填、自動帶到採購單</li>
+<li><span class="dot" style="--c:var(--bom)"></span><b>中國成品現成買賣，一個品號不建 BOM</b>；要自己組的才建 BOM，<b>套組包到要組裝的家具才用到兩層</b>，傘＋傘座只有一層</li>
+<li><span class="dot" style="--c:var(--warn)"></span><b>布車墊子走師傅倉</b>，先做成品入庫再人工扣布，別塞進 BOM 裡</li>
+</ol>
+</section>
+
+</main></body></html>

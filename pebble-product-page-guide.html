@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pebble 產品頁怎麼填｜白話示意</title>
+<style>
+:root{--ink:#1f2937;--mute:#6b7280;--bg:#f1f5f9;--blue:#2563eb;--green:#16a34a;--orange:#ea580c;--pink:#db2777;--amber:#b45309;--line:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+main{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
+h1{margin:0 0 4px;font-size:26px}
+.sub{color:var(--mute);margin:0 0 18px}
+.hero{background:#fff;border-left:8px solid var(--ink);border-radius:14px;padding:16px 20px;font-size:17px;box-shadow:0 1px 3px #0001}
+.hero b{color:var(--blue)}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 3px #0001;margin-top:18px;overflow:hidden}
+.head{padding:16px 20px;border-bottom:1px solid var(--line)}
+.head small{color:var(--mute)}
+.head h2{margin:2px 0 0;font-size:22px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.tab{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer;font-size:15px;font-family:inherit;color:var(--ink)}
+.tab.on{color:#fff;border-color:var(--c);background:var(--c);font-weight:700}
+.tab.off{opacity:.4;cursor:default}
+.panel{display:none;padding:18px 20px}
+.panel.on{display:block}
+.why{background:#f8fafc;border-left:5px solid var(--c);border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.why b{color:var(--c)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f8fafc;width:28%;color:var(--mute);font-weight:600}
+thead th{width:auto;color:var(--ink)}
+code{background:#f1f5f9;padding:1px 6px;border-radius:6px;font-family:Consolas,monospace}
+.box{border:2px dashed var(--c);border-radius:12px;padding:12px 16px;margin-top:14px;background:#fcfdff}
+.box h3{margin:0 0 6px;font-size:17px;color:var(--c)}
+.spec{font-family:Consolas,"Noto Sans TC",monospace;font-size:14px;white-space:pre-wrap;margin:0;line-height:1.9}
+.demo{font-size:12px;color:#fff;background:var(--mute);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.hint{color:var(--mute);font-size:14px;margin-top:10px}
+.pill{display:inline-block;border-radius:999px;padding:0 10px;font-size:13px;color:#fff;background:var(--c)}
+.bk{background:#f8fafc;color:var(--mute)}
+.po{background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:16px 20px;margin-top:18px}
+.po h2{margin:0 0 8px;font-size:20px;color:var(--amber)}
+.sheet{background:#fff;border:1px solid #e5d9b6;border-radius:10px;padding:14px 16px}
+.sheet .row{display:grid;grid-template-columns:150px 1fr;gap:14px;margin-bottom:12px}
+.photo{border:2px dashed #94a3b8;border-radius:10px;height:110px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:13px;background:#f8fafc}
+.from{font-size:12px;border-radius:999px;padding:1px 8px;color:#fff;margin-left:6px;white-space:nowrap}
+.f1{background:var(--blue)}.f2{background:var(--green)}.f3{background:var(--pink)}
+.ctrl{margin:12px 0;padding:10px 14px;background:#fff;border:2px solid var(--pink);border-radius:12px}
+.ctrl label{margin-right:14px;cursor:pointer;display:inline-block}
+.note-line{min-height:28px;border:2px dashed var(--pink);border-radius:8px;padding:6px 10px;background:#fdf2f8}
+.note-line.empty{color:var(--mute);border-color:var(--line);background:#f8fafc}
+.safe{color:var(--green);font-weight:700}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:18px}
+.rule div{background:#fff;border-radius:12px;padding:14px 16px;border-top:5px solid var(--c);box-shadow:0 1px 3px #0001}
+tr.chg td{background:#fef08a;font-weight:700}
+tr.chg td s{color:var(--mute);font-weight:400}
+.rule h3{margin:0 0 4px;font-size:17px;color:var(--c)}
+.po-grid{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}
+.po-left{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.po-left .ctrl{margin:0 0 12px}
+.po-left .ctrl label{display:block;margin:4px 0}
+@media(max-width:820px){.po-grid{grid-template-columns:1fr}.po-left{position:static;max-height:none}}
+@media(max-width:620px){.sheet .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+
+<h1>🛋️ Pebble 產品頁，東西到底要寫在哪</h1>
+<p class="sub">大綠地內部說明｜用吉藤「佐登 三人沙發」當例子｜灰色「示意」標籤的值是範例，實際以廠商資料為準｜這是示範畫面，不是 Pebble 真實介面</p>
+
+<div class="hero">一句話記住：<b>家具固定怎麼做</b>寫在「基本資料」的採購規格，<b>哪家工廠怎麼叫它</b>（廠商品號）寫在「舊碼／廠商料號」頁籤，<b>舊系統的舊碼</b>是另一個東西，填基本資料的「舊品號」，<b>精準色號</b>查「布號／漆號」，<b>這一單才有的特殊要求</b>只寫在採購單備註</div>
+
+<div class="card">
+  <div class="head">
+    <small>產品資料（中國成品：一個品號，不建 BOM）</small>
+    <h2>佐登 三人沙發｜185×80×70 cm</h2>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" style="--c:var(--blue)" data-p="p1">① 基本資料</button>
+    <button class="tab" style="--c:var(--green)" data-p="p2">② 舊碼／廠商料號</button>
+    <button class="tab" style="--c:var(--orange)" data-p="p3">③ 布號／漆號</button>
+    <button class="tab" style="--c:var(--amber)" data-p="p4">④ 供應商製單規格 🆕</button>
+    <button class="tab off" disabled>可選規格</button>
+    <button class="tab off" disabled>庫存</button>
+  </div>
+
+  <div class="panel on" id="p1" style="--c:var(--blue)">
+    <div class="why">💡 <b>這頁放「家具本身」的事</b>：不管哪家工廠做，這張沙發都長這樣，所以寫一次就好</div>
+    <table>
+      <tr><th>主品編（身分證）</th><td><code>PR-○○○-001</code><span class="demo">示意</span> 材質 PR 鋁框藤編類，系列碼依字典發，流水碼系統自動給</td></tr>
+      <tr><th>描述碼（長相）</th><td><code>深棕</code> 這種大方向藤色＋尺寸＋version（供應商 2 碼＋顏色或版次 2 碼）<span class="demo">示意</span></td></tr>
+      <tr><th>品名</th><td>佐登 三人沙發</td></tr>
+      <tr><th>藤色（給人看的）</th><td><b>深棕</b>：描述碼只填大方向（深棕／淺鐵灰／卡其灰），精準藤條型號不放這裡</td></tr>
+      <tr><th>舊品號</th><td><code>GR-1203-3P</code><span class="demo">示意</span> 只拿來查舊資料</td></tr>
+      <tr><th>小備註</th><td>給同事看的提醒，例如「客人常問能不能放室外」</td></tr>
+    </table>
+
+    <div class="box" style="--c:var(--blue)">
+      <h3>📐 共通規格（不管哪家做都一樣）<span class="demo">示意</span></h3>
+<pre class="spec">尺寸：W185 × D80 × H70 cm
+骨架漆色：啞光黑 92a
+藤色大方向：深棕</pre>
+    </div>
+    <p class="hint">每家工廠各自的製單細節（布號、顆數、抱枕尺寸、泡棉、特殊需求）放到 ② 那家供應商底下，一家一份，開採購單選哪家就帶哪家的</p>
+  </div>
+
+  <div class="panel" id="p2" style="--c:var(--green)">
+    <div class="why">💡 <b>這頁放兩種碼，別搞混</b>：上表是<b>廠商品號</b>（工廠那邊怎麼叫它），每個產品都要有，同一張沙發可對多家工廠，一家一列；下表是<b>舊碼</b>（我們自己舊系統的編號），只用來查舊資料，跟廠商品號不是同一個東西；舊碼主要填 ① 基本資料的「舊品號」，這頁子表有「類型／來源系統」欄，也能補記舊系統碼</div>
+    <div id="suptable"></div>
+    <p class="hint">每家的製單細節（布號、顆數、抱枕尺寸、泡棉、特殊需求）看 ④ 頁籤；所有數值都是示意</p>
+    <table style="margin-top:14px">
+      <thead><tr><th>舊系統對照</th><th>舊碼</th><th>說明</th></tr></thead>
+      <tr><td>舊 Pilot 料號</td><td><code>GR-1203-3P</code><span class="demo">示意</span></td><td>只用來查舊資料，與新品編互不衝突</td></tr>
+    </table>
+    <p class="hint">為什麼分開：大綠地自己的品名品編永遠不變，換工廠只要多加一列，像明川把長凳叫「大板长凳-150」這種工廠用語也有地方放</p>
+  </div>
+
+  <div class="panel" id="p4" style="--c:var(--amber)">
+    <div class="why">💡 <b>這頁是「每家工廠的施工單」</b>：同一張沙發給吉藤做、給銓泰做，布號、顆數、抱枕尺寸、泡棉可能不一樣，所以一家一份記完整；開採購單選哪家，就自動帶哪家的；這是要請昱拓新增的頁籤（Pebble 現在沒有）</div>
+    <div id="supbtns" style="display:flex;gap:6px;margin-bottom:12px"></div>
+    <div id="suppliers"></div>
+  </div>
+
+  <div class="panel" id="p3" style="--c:var(--orange)">
+    <div class="why">💡 <b>這頁是「色號的字典」</b>：前台看到的是大方向顏色，工廠要的是精準色號，兩邊靠這頁對起來</div>
+    <table>
+      <thead><tr><th>種類</th><th>前台大方向顏色</th><th>工廠精準色號／型號</th><th>備註</th></tr></thead>
+      <tr><td>藤條</td><td>深棕</td><td><code>YJ1197-3</code>（12×1.2）</td><td>佐登三人沙發用這款</td></tr>
+      <tr><td>藤條</td><td>淺鐵灰</td><td><code>AE803</code></td><td>另一款式範例</td></tr>
+      <tr><td>漆色</td><td>黑</td><td><code>92a</code>（啞光黑）</td><td>骨架漆色</td></tr>
+      <tr><td>布色</td><td>依布樣名稱</td><td><code>W2131-845</code></td><td>坐墊／背枕</td></tr>
+      <tr><td>布色</td><td>依布樣名稱</td><td><code>W2914-029</code></td><td>小抱枕／腰枕</td></tr>
+      <tr><td>布色（單次客訂可換）</td><td>灰藍</td><td><code>W2914-015</code></td><td>只在客人指定時寫採購單備註</td></tr>
+    </table>
+    <p class="hint">藤編怎麼記：描述碼的顏色只寫「深棕」這種大方向，精準的藤條型號放採購規格，並對應這頁字典（以上色號皆為示意）</p>
+  </div>
+</div>
+
+<div class="po">
+  <h2>🧾 單據範例：歐達 三人沙發，跟吉藤訂 vs 跟 Jepara 訂</h2>
+  <p class="hint" style="margin-top:0">上面產品頁的佐登是中國成品（一個品號、不拆 BOM）；這裡用<b>歐達 三人沙發</b>示範同一款沙發兩種訂法：跟<b>吉藤</b>訂是整張做好送來（不拆 BOM），跟印尼 <b>Jepara</b> 訂是骨架從印尼來、坐墊抱枕給佳紋姐做（要拆 BOM）；品號、型號、數量、布號、米數全部是<span class="demo">示意</span></p>
+
+  <div class="po-grid">
+  <div class="po-left">
+  <div class="ctrl" style="border-color:var(--green)">
+    <b>👇 這次跟誰訂</b><br>
+    <label><input type="radio" name="s" value="0" checked> Jepara（印尼：骨架＋佳紋姐做坐墊抱枕）</label>
+    <label><input type="radio" name="s" value="1"> 吉藤（中國：整張做好送來）</label>
+  </div>
+
+  <div class="ctrl">
+    <b>👇 試試看：這一張單有沒有單次客訂？</b><br>
+    <label><input type="radio" name="o" value="none" checked> 沒有特殊要求</label>
+    <label><input type="radio" name="o" value="fabric"> 客人指定換坐墊布色</label>
+    <label><input type="radio" name="o" value="strap"> 客人要坐墊加綁帶（加價）</label>
+    <label><input type="radio" name="o" value="pillow"> 加購抱枕（附布色）</label>
+    <label><input type="radio" name="o" value="dust"> 客人加購一組防塵套（佳紋姐做）</label>
+  </div>
+
+  <p class="hint" style="margin:0">👉 點左邊，右邊的單據馬上變；黃底＝客訂改動</p>
+  </div>
+  <div class="po-right">
+  <div class="sheet" style="margin-bottom:12px">
+    <b>① 銷售單商品列（業務開的，客人只看到品名）</b>
+    <table id="so"></table>
+  </div>
+
+  <div class="sheet" style="margin-bottom:12px">
+    <b id="h-need"></b>
+    <p class="hint" style="margin:2px 0 6px" id="p-need"></p>
+    <table id="need"></table>
+  </div>
+
+  <div class="sheet" style="margin-bottom:12px">
+    <b id="h-poa"></b>
+    <div class="row" style="margin-top:8px">
+      <div class="photo" id="ph-poa"></div>
+      <table id="poa"></table>
+    </div>
+    <table id="poa-spec" style="margin-top:8px"></table>
+  </div>
+
+  <div class="sheet" id="sheet-pob">
+    <b>④ 採購單 B：給佳紋姐（車縫師傅當供應商，走師父倉）｜由台灣採購填寫</b>
+    <table id="pob" style="margin-top:8px"></table>
+    <p style="margin:12px 0 4px;font-weight:700">🧵 要從倉庫發到師父倉的布（調撥單）</p>
+    <table id="issue"></table>
+  </div>
+  <div class="sheet" style="margin-top:12px">
+    <table style="margin-top:10px">
+      <tr><th>本次採購單備註</th><td><div class="note-line empty" id="note"></div><span class="from f3">採購單備註</span> <span class="safe">標準品主檔、BOM 完全不動</span>｜<mark style="background:#fef08a">黃底＝這張單的客訂改動</mark></td></tr>
+      <tr><th>價格說明</th><td id="price"></td></tr>
+    </table>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="card" style="padding:18px 20px">
+  <h2 style="margin:0 0 6px;font-size:20px">🧩 整組賣的東西，BOM 怎麼建</h2>
+  <p style="margin:0 0 10px">BOM 就是<b>食譜</b>：寫清楚「做 1 個母件，要用哪些子件、各幾個」；母件和每個子件都有自己的主品編</p>
+  <h3 style="margin:10px 0 4px;font-size:17px">第 1 層：歐達 三人沙發＝骨架＋坐墊＋抱枕（製造組合）</h3>
+  <table>
+    <thead><tr><th>子件</th><th>品編</th><th>用量 / 1 張</th><th>誰做</th><th>它自己有沒有庫存</th></tr></thead>
+    <tr><td>柚木三人骨架</td><td><code>OT-○○○-○○○</code><span class="demo">示意</span></td><td>1</td><td>印尼廠（採購單 A）</td><td>有，進貨就 +1</td></tr>
+    <tr><td>坐墊</td><td>品編待定</td><td>3</td><td>佳紋姐（採購單 B）</td><td>有，師傅交貨入庫</td></tr>
+    <tr><td>背墊</td><td>品編待定</td><td>3</td><td>佳紋姐</td><td>有</td></tr>
+    <tr><td>小抱枕 40×40</td><td>品編待定</td><td>2</td><td>佳紋姐</td><td>有</td></tr>
+    <tr><td>腰枕 30×45</td><td>品編待定</td><td>1</td><td>佳紋姐</td><td>有</td></tr>
+  </table>
+  <p class="hint">⚠️ 同一款歐達跟<b>吉藤</b>訂時是整張成品、不用這張 BOM；兩種來源在倉庫靠描述碼的 version 分列（Jepara <code>ID01</code>、吉藤 <code>JT01</code>）；同一個品號有時拆 BOM、有時直接進成品，Pebble 能不能這樣做要問昱拓（例如 Jepara 那條路先開組裝單把零件組成整張，兩條路最後都變成同一種成品庫存）</p>
+  <p class="hint">布<b>不放進這張 BOM</b>：布用「米」算、每次剪裁損耗不同，電腦照固定用量扣一定不準，所以布走師父倉，做好的坐墊抱枕以成品身分入庫，布的庫存由人工依實際用量扣（會議定案）</p>
+
+  <h3 style="margin:14px 0 4px;font-size:17px">第 2 層：歐達 庭院五件組（優惠組合，像 Shopify 套餐）</h3>
+  <table>
+    <thead><tr><th>子件</th><th>用量 / 1 組</th><th>賣出 1 組時系統怎麼扣</th></tr></thead>
+    <tr><td>歐達 三人沙發</td><td>1</td><td>再往下拆一次：骨架 1＋坐墊 3＋背墊 3＋小抱枕 2＋腰枕 1</td></tr>
+    <tr><td>歐達 單人沙發</td><td>2</td><td>同樣往下拆成單人骨架＋坐墊抱枕</td></tr>
+    <tr><td>歐達 茶几</td><td>1</td><td>直接扣 1 張（單品，不用再拆）</td></tr>
+    <tr><td>歐達 邊几</td><td>1</td><td>直接扣 1 張</td></tr>
+  </table>
+  <p class="hint">五件組的組成是<span class="demo">示意</span>；系統最多兩層：套組 → 沙發 → 骨架／坐墊，這就是會用到第 2 層的情況；中國成品（吉藤、銓泰等）不建 BOM</p>
+</div>
+
+<div class="card" style="padding:18px 20px">
+  <h2 style="margin:0 0 6px;font-size:20px">🚚 進貨、入庫、出貨，庫存怎麼動</h2>
+  <p style="margin:0 0 10px">接著上面那張單（客訂選項也會跟著變），一步一步看倉庫數字</p>
+  <table id="flow"></table>
+  <p class="hint">⚠️ 待問昱拓：賣出歐達時是「套件模式」直接扣子件，還是要先開加工／組裝單把子件組成一張沙發再出貨；客訂坐墊入庫能不能在實際規格庫存另開一列、不混進常備</p>
+</div>
+
+<div class="card" style="padding:18px 20px">
+  <h2 style="margin:0 0 6px;font-size:20px">🏷️ 同一款給多家工廠做：一樣東西，三種名字，給三種人看</h2>
+  <p style="margin:0 0 10px">品名是給客人看的（報價單會印出來），所以<b style="color:var(--pink)">供應商絕對不能放進品名</b>，不然等於把工廠告訴客人</p>
+  <table>
+    <thead><tr><th>給誰看</th><th>用哪個</th><th>吉賽爾的例子<span class="demo">示意</span></th></tr></thead>
+    <tr><td>👤 客人（報價單、Shopify）</td><td><b>品名</b></td><td>吉賽爾單人沙發</td></tr>
+    <tr><td>🏭 工廠（採購單）</td><td><b>廠商品名、廠商品號</b>（② 頁籤）＋ ④ 這家的製單規格</td><td>吉藤看到 <code>ZD-1P</code> 佐登單人位</td></tr>
+    <tr><td>🙋 自己人（倉庫、採購）</td><td><b>描述碼的 version</b>＋小備註</td><td><code>CH-1P-</code> 後面那段 version 就看得出是哪家</td></tr>
+  </table>
+  <ul style="margin:10px 0 0;padding-left:22px">
+    <li><b>品名保持乾淨好聽</b>，只寫客人在意的：款式、顏色、尺寸</li>
+    <li><b>哪家做的</b>，只出現在內部和採購單，客人看不到</li>
+    <li>客人<b>看得出差別</b>時（例：藤色不同）才開新流水號，品名用客人聽得懂的話區分，例「吉賽爾單人沙發（深棕藤）」，一樣不寫工廠名</li>
+  </ul>
+  <p class="hint">🔍 待查：Pebble 報價單、銷售單印出來會不會把描述碼也印給客人；如果會，version 裡的供應商客人就看得到，要請昱拓在客戶版列印隱藏描述碼</p>
+</div>
+
+<div class="rule">
+  <div style="--c:var(--blue)"><h3>① 基本資料</h3>家具固定長怎樣、怎麼做，寫一次一直用</div>
+  <div style="--c:var(--green)"><h3>② 舊碼／廠商料號</h3><b>廠商品號</b>：工廠怎麼叫它、賣多少，一家一張卡，<b>這家的製單規格</b>（布號、顆數、抱枕尺寸、泡棉、特殊需求）看 ④ 頁籤，一家一份；跟我們自己舊系統的<b>舊碼</b>不一樣，舊碼填在 ① 基本資料的「舊品號」</div>
+  <div style="--c:var(--orange)"><h3>③ 布號／漆號</h3>大方向顏色對應精準色號的字典</div>
+  <div style="--c:var(--pink)"><h3>採購單備註</h3>只有這一單才有的換色、加價、不要椅墊，寫在單子上就好</div>
+</div>
+
+</main>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab[data-p]');
+  var panels=document.querySelectorAll('.panel');
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener('click',function(){
+      for(var a=0;a<tabs.length;a++){tabs[a].classList.remove('on')}
+      for(var b=0;b<panels.length;b++){panels[b].classList.remove('on')}
+      this.classList.add('on');
+      document.getElementById(this.getAttribute('data-p')).classList.add('on');
+    });
+  }
+  // 每家供應商自己的資料與製單規格（全部示意）
+  var SUP=[
+    {name:'吉藤',role:'主要',code:'ZD-3P',pname:'佐登三人位',price:'照報價單',lead:'約 45 天',note:'泡棉要另外確認密度',
+     spec:[['藤條','YJ1197-3 深棕（12×1.2）','—','—'],['坐墊','W2131-845','1','照原版'],['背枕','W2131-845','3','照原版'],['小抱枕','W2914-029','3','40×40'],['腰枕','W2914-029','1','30×45'],['泡棉','35kg 高密度','—','—'],['特殊需求','焊點磨平不可有毛邊，轉角焊接處補漆','—','—']]},
+    {name:'銓泰',role:'備援',code:'QT-ZD-3',pname:'三人位藤沙發',price:'照報價單',lead:'約 60 天',note:'藤條型號請對照字典，不要自行改色',
+     spec:[['藤條','銓泰自家型號（對照字典＝深棕）','—','—'],['坐墊','W2131-845','1','照原版'],['背枕','W2131-845','3','照原版'],['小抱枕','W2914-029','3','40×40'],['腰枕','W2914-029','1','30×45'],['泡棉','30kg＋包白底布','—','—'],['特殊需求','出貨前拍藤編近照確認','—','—']]}
+  ];
+  // 單次客訂：採購單上被改到的那一列換成新值並標黃底，產品主檔不動
+  var CHG={
+    fabric:{part:'背枕',f:function(r){return [r[0]+' ✏️客訂',  '<s>'+r[1]+'</s> → W2914-015 灰藍',r[2],r[3]]}},
+    strap:{add:['綁帶 ✏️客訂加價','照廠商報價','依張數','—']}
+  };
+  function specTable(s,mode){
+    var c=CHG[mode]||{};
+    var h='<table><thead><tr><th>部位</th><th>布號／色號／型號</th><th>數量</th><th>固定尺寸 cm</th></tr></thead>';
+    function row(r,hi){h+='<tr'+(hi?' class="chg"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}
+    s.spec.forEach(function(r){ if(c.part===r[0]){row(c.f(r),1)}else{row(r)} });
+    if(c.add){row(c.add,1)}
+    return h+'</table>';
+  }
+  var t='<table><thead><tr><th>供應商</th><th>廠商品號</th><th>廠商品名</th><th>採購單價</th><th>這家的專屬備註</th></tr></thead>';
+  SUP.forEach(function(s,i){t+='<tr><td><b>'+s.name+'</b> <span class="pill'+(i?' bk':'')+'">'+s.role+'</span></td><td>'+s.code+'</td><td>'+s.pname+'</td><td>'+s.price+'</td><td>'+s.note+'</td></tr>'});
+  document.getElementById('suptable').innerHTML=t+'<tr><td colspan="5">（以後再換廠就再加一列）</td></tr></table>';
+  var box=document.getElementById('suppliers'),bb=document.getElementById('supbtns');
+  SUP.forEach(function(s,i){
+    bb.innerHTML+='<button class="tab'+(i?'':' on')+'" style="--c:var(--amber)" data-s="'+i+'">'+s.name+'（'+s.role+'）</button>';
+    box.innerHTML+='<div class="box sc" data-s="'+i+'" style="--c:var(--amber);margin-top:0;display:'+(i?'none':'block')+'"><h3>'+(i?'🏭':'⭐')+' '+s.name+' <span class="pill'+(i?' bk':'')+'">'+s.role+'</span><span class="demo">示意</span></h3>'+
+      '<table><tr><th>廠商品號／品名</th><td>'+s.code+'／'+s.pname+'</td></tr><tr><th>採購單價</th><td>'+s.price+'</td></tr><tr><th>交期</th><td>'+s.lead+'</td></tr><tr><th>這家的專屬備註</th><td>'+s.note+'</td></tr></table>'+
+      '<p style="margin:10px 0 4px;font-weight:700">📐 這家的製單規格</p>'+specTable(s)+'</div>';
+  });
+  bb.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    var k=this.getAttribute('data-s');
+    bb.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+    box.querySelectorAll('.sc').forEach(function(c){c.style.display=c.getAttribute('data-s')===k?'block':'none'});
+  })});
+  // ===== 歐達三人沙發單據範例（全部示意） =====
+  var QTY=2;
+  var SRC=[{k:'ID',name:'Jepara',where:'印尼',code:'2434',pname:'歐達三人骨架',lead:'約 90 天'},{k:'JT',name:'吉藤',where:'中國',code:'OD-3P',pname:'歐達三人位',lead:'約 45 天'}];
+  var CUSH=[['坐墊','W2131-845',3,'照原版'],['背墊','W2131-845',3,'照原版'],['小抱枕','W2914-029',2,'40×40'],['腰枕','W2914-029',1,'30×45']];
+  var NOTE={none:'（這張單沒有特殊要求）',fabric:'客人指定坐墊、背墊改 W2914-015 灰藍，其餘照製單規格',strap:'客人要坐墊加綁帶，每個坐墊 2 條，加價照報價',dust:'客人同單加購防塵套 2 組，防塵套給佳紋姐做',pillow:'加購小抱枕 2 顆 40×40，布色 R4082-010 暖灰（附色卡），跟坐墊抱枕同一家做'};
+  var PRICE={none:'採購單用原幣，依產地：印尼 Jepara 用 IDR、中國吉藤用 RMB、台灣佳紋姐用 NT$；價格全部示意',fabric:'客訂布：吉藤另議價，Jepara 這條路由布商另報',strap:'綁帶掛一行客製加價（見黃底列）',dust:'防塵套在佳紋姐那張另外計價（見黃底列）',pillow:'加購抱枕另一列計價（見黃底列）'};
+  var fr=0,mode='none';
+  function tr(cells,hi){return '<tr'+(hi?' class="chg"':'')+'>'+cells.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}
+  function head(cells){return '<thead><tr>'+cells.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr></thead>'}
+  // 價格全部示意；採購單用原幣，依產地：印尼 IDR、中國 RMB、台灣 NT$（只收車工，布由大綠地出）
+  var SW='<span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#8a8580;vertical-align:-2px;margin-right:4px"></span>';
+  var PB={坐墊:450,背墊:400,小抱枕:250,腰枕:220};
+  var sum=0;
+  function money(n,cur){return cur+' '+n.toLocaleString()}
+  function line(cells,qty,unit,cur,hi){ // 一列加上單價、小計
+    var u='—',t='—';
+    if(typeof unit==='number'){u=money(unit,cur);t=money(unit*qty,cur);sum+=unit*qty}
+    else if(unit){u=unit}
+    return tr(cells.concat([u,t]),hi);
+  }
+  function total(cur,n){return '<tr><td colspan="'+n+'" style="text-align:right;font-weight:700">合計（原幣、未稅，示意）</td><td colspan="2" style="font-weight:700">'+money(sum,cur)+'</td></tr>'}
+  var PH=['部位／品項','布號／色號／型號','數量','固定尺寸 cm','單價','小計'];
+  function cushRows(withPrice){ // 坐墊抱枕規格列，客訂改動標黃；withPrice=佳紋姐車工單價
+    var fab=mode==='fabric',h='';
+    CUSH.forEach(function(b){
+      var chg=fab&&(b[0]==='坐墊'||b[0]==='背墊'),q=b[2]*QTY;
+      h+=line([b[0]+(chg?' ✏️客訂':''),chg?'<s>'+b[1]+'</s> → W2914-015 灰藍':b[1],q,b[3]],q,withPrice?PB[b[0]]:'含在整張',withPrice?'NT$':'',chg);
+      if(mode==='strap'&&b[0]==='坐墊'){h+=line(['坐墊綁帶 ✏️客訂加價','同坐墊布',q*2+' 條','—'],q*2,withPrice?30:10,withPrice?'NT$':'RMB',1)}
+    });
+    return h;
+  }
+  function render(){
+    var f=SRC[fr],jp=f.k==='ID',dust=mode==='dust',fab=mode==='fabric',pil=mode==='pillow';
+    var ver=f.k+'01',desc='○○-3P-'+ver;
+    var so=head(['#','商品（品名）','數量'])+tr(['1','歐達 三人沙發',QTY+' 張']);
+    if(dust){so+=tr(['2 🆕','歐達三人沙發專用防塵套（加購）',QTY+' 組'],1)}
+    if(pil){so+=tr(['2 🆕','加購小抱枕 40×40（<span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#8a8580;vertical-align:-2px;margin-right:4px"></span>暖灰）','2 顆'],1)}
+    document.getElementById('so').innerHTML=so;
+    document.getElementById('h-need').textContent=jp?'② 跟 Jepara 訂：系統照 BOM 拆成要叫貨的零件':'② 跟吉藤訂：不拆 BOM，整張叫';
+    document.getElementById('p-need').textContent=jp?'Jepara 只做骨架，坐墊抱枕要另外給佳紋姐做，所以系統照食譜（BOM）把 1 張拆成骨架＋坐墊＋抱枕，再依「誰做」分到不同採購單':'吉藤是中國成品，連坐墊抱枕一起做好裝箱送來，1 張就是 1 個品項，不用拆';
+    var nd=head(['要叫的東西','怎麼算','數量','跟誰叫']);
+    if(jp){nd+=tr(['柚木三人骨架','1 × '+QTY+' 張',QTY,'Jepara → 採購單 A']);CUSH.forEach(function(b){nd+=tr([b[0],b[2]+' × '+QTY+' 張',b[2]*QTY,'佳紋姐 → 採購單 B'])})}
+    else{nd+=tr(['歐達 三人沙發（整張含坐墊抱枕）','1 × '+QTY+' 張',QTY,'吉藤 → 採購單 A'])}
+    if(dust){nd+=tr(['防塵套','銷售單第 2 列',QTY,'佳紋姐 → 採購單 B'],1)}
+    if(pil){nd+=tr(['加購小抱枕','銷售單第 2 列',2,jp?'佳紋姐 → 採購單 B':'吉藤 → 採購單 A（跟整組一起送）'],1)}
+    document.getElementById('need').innerHTML=nd;
+    document.getElementById('h-poa').textContent=jp?'③ 採購單 A：骨架（給 Jepara，印尼）｜由印尼人員填寫':'③ 採購單 A：整張沙發（給吉藤，中國）｜由台灣採購填寫';
+    document.getElementById('ph-poa').innerHTML=jp?'📷 骨架照片<br>（自動帶出）':'📷 沙發照片<br>（自動帶出）';
+    document.getElementById('poa').innerHTML=tr(['誰填這張單',jp?'<b>印尼人員</b>（在印尼現場跟 Jepara 對規格、交期）；台灣採購只看不改':'台灣採購'],jp)+tr(['供應商',f.name+'（'+f.where+'）｜交期 '+f.lead])+tr(['廠商品號／品名',f.code+'／'+f.pname+' <span class="demo">示意</span>'])+tr(['數量',QTY+(jp?' 組':' 張')])+tr(['描述碼','<code>'+desc+'</code>｜version <code>'+ver+'</code>＝'+f.k+' '+f.name+'＋01 第 1 版']);
+    sum=0;var ps=head(PH);
+    if(jp){ps+=line(['骨架','柚木，上漆後顏色依字典',QTY+' 組','W○○×D○○×H○○'],QTY,2900000,'IDR')+line(['不含','坐墊、抱枕（另給佳紋姐做）','—','—'],0,'','')+total('IDR',4)}
+    else{ps+=line(['整張沙發','鋁框，骨架漆色依字典（含下面坐墊抱枕）',QTY+' 張','W○○×D○○×H○○'],QTY,2600,'RMB')+cushRows(false)+(pil?line(['加購小抱枕 🆕',SW+'R4082-010 暖灰（附色卡）','2','40×40'],2,60,'RMB',1):'')+line(['布料','吉藤自己備布（依上面布號）','—','—'],0,fab?'客訂布另議':'含在整張','',fab||pil)+total('RMB',4)}
+    document.getElementById('poa-spec').innerHTML=ps;
+    var showB=jp||dust;
+    document.getElementById('sheet-pob').style.display=showB?'block':'none';
+    sum=0;var pb=head(PH);
+    if(jp){pb+=cushRows(true);if(pil){pb+=line(['加購小抱枕 🆕',SW+'R4082-010 暖灰（附色卡）','2','40×40'],2,250,'NT$',1)}}
+    if(dust){pb+=line(['防塵套 🆕','SP-190-○○○ 防塵布',QTY+' 組','依沙發尺寸加放'],QTY,900,'NT$',1)}
+    pb+=tr(['布料','大綠地發布到師父倉（見下表），佳紋姐只收車工','','','—','—'])+total('NT$',4);
+    document.getElementById('pob').innerHTML=pb;
+    var is=head(['布','從哪','發多少（示意）','備註']);
+    if(jp){
+      is+=fab?tr(['<s>W2131-845</s> → W2914-015 灰藍 ✏️客訂','布商直送師父倉','約 5 米','客訂布不動常備布庫存'],1):tr(['W2131-845','大綠地倉 → 師父倉','約 5 米','坐墊＋背墊用']);
+      is+=tr(['W2914-029','大綠地倉 → 師父倉','約 1.6 米','抱枕＋腰枕用']);
+      if(pil){is+=tr(['R4082-010 暖灰','大綠地倉 → 師父倉','約 0.6 米','加購抱枕用'],1)}
+    }
+    if(dust){is+=tr(['SP-190-○○○ 防塵布','大綠地倉 → 師父倉','約 6 米','防塵套用'],1)}
+    document.getElementById('issue').innerHTML=is;
+    var n=document.getElementById('note');n.textContent=NOTE[mode];n.classList.toggle('empty',mode==='none');
+    document.getElementById('price').textContent=PRICE[mode];
+    var fl=head(['步驟','單據','倉庫數字怎麼動']),st=1;
+    if(jp){
+      fl+=tr([st+++' Jepara 骨架到貨','進貨單（對採購單 A）','柚木三人骨架 +'+QTY]);
+      fl+=tr([st+++' 發布給師傅','調撥單：大綠地倉 → 師父倉',fab?'客訂灰藍布由布商直送師父倉，常備布 W2131-845 不動；抱枕布 −1.6 米':'布 W2131-845 −5 米、W2914-029 −1.6 米'],fab);
+      fl+=tr([st+++' 佳紋姐交貨','進貨單（對採購單 B）','坐墊 +'+3*QTY+'、背墊 +'+3*QTY+'、小抱枕 +'+2*QTY+'、腰枕 +'+QTY+(fab?'；<b>灰藍客訂坐墊、背墊在實際規格庫存另開一列</b>':'')+(dust?'；防塵套 +'+QTY:'')+(pil?'；加購暖灰抱枕 +2':'')+'；師父倉剩下的布人工依實際用量扣'],fab||dust||pil||mode==='strap');
+      fl+=tr([st+++' 出貨給客人','出貨單','賣 '+QTY+' 張 → 照 BOM 自動扣：骨架 '+QTY+'、坐墊 '+3*QTY+'、背墊 '+3*QTY+'、小抱枕 '+2*QTY+'、腰枕 '+QTY+(dust?'；防塵套 −'+QTY:'')+(pil?'；加購抱枕 −2':'')]);
+    }else{
+      fl+=tr([st+++' 吉藤整張到貨','進貨單（對採購單 A）','歐達三人沙發 +'+QTY+'，實際規格庫存記在描述碼 <code>'+desc+'</code> 這一列'+(fab?'；<b>灰藍客訂款另開一列</b>，不混進常備':'')+(pil?'；加購暖灰抱枕 +2（跟整組一起到）':'')],fab||pil);
+      if(dust){
+        fl+=tr([st+++' 發防塵布給師傅','調撥單：大綠地倉 → 師父倉','防塵布 −6 米'],1);
+        fl+=tr([st+++' 佳紋姐交貨','進貨單（對採購單 B）','防塵套 +'+QTY],1);
+      }
+      fl+=tr([st+++' 出貨給客人','出貨單','直接扣歐達三人沙發 −'+QTY+'，不用拆'+(dust?'；防塵套 −'+QTY:'')+(pil?'；加購抱枕 −2':'')]);
+    }
+    document.getElementById('flow').innerHTML=fl;
+  }
+  document.querySelectorAll('input[name=s]').forEach(function(r){r.addEventListener('change',function(){fr=+this.value;render()})});
+  document.querySelectorAll('input[name=o]').forEach(function(r){r.addEventListener('change',function(){mode=this.value;render()})});
+  render();
+})();
+</script>
+</body>
+</html>
