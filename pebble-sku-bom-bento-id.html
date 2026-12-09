@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kode Produk Baru Pebble untuk Tim Indonesia | New Pebble Product Code – Indonesia Team</title>
+<style>
+:root{--id:#2563eb;--desc:#9333ea;--self:#db2777;--dict:#0891b2;--bom:#ea580c;--set:#16a34a;--warn:#dc2626;--wood:#92400e;--ink:#1f2937;--mute:#6b7280;--bg:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+main{max-width:920px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;margin:0 0 2px;line-height:1.3}
+h1 .en{display:block;font-size:18px;font-weight:600}
+.sub{color:var(--mute);margin:6px 0 24px;font-size:14px}
+.en{color:var(--mute);font-style:italic;font-size:.9em}
+p .en,li .en,td .en,div .en{display:block}
+.hero{background:#fff;border-radius:16px;padding:20px 24px;border-left:8px solid var(--ink);box-shadow:0 1px 3px #0001;font-size:17px}
+section{background:#fff;border-radius:16px;padding:20px 24px;margin-top:20px;box-shadow:0 1px 3px #0001;border-top:6px solid var(--c)}
+h2{margin:0 0 10px;font-size:21px;color:var(--c);line-height:1.35}
+h2 .ic{font-size:26px;margin-right:6px}
+h2 .en{display:block;font-size:15px;font-weight:600;margin-left:40px}
+h3{margin:0 0 4px;font-size:18px;color:var(--c)}
+code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-size:14px;font-family:Consolas,monospace}
+.code{font-family:Consolas,monospace;font-size:20px;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;align-items:stretch}
+.code span{padding:6px 12px;border-radius:8px;color:#fff;text-align:center}
+.code small{display:block;font-size:12px;font-family:"Segoe UI",sans-serif;opacity:.95}
+.code .sep{background:none;color:var(--mute);padding:6px 2px}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+.no{border:2px dashed var(--warn);border-radius:12px;padding:10px 16px;color:var(--warn);margin-top:12px;background:#fef2f2}
+.tip{border-left:4px solid var(--dict);background:#ecfeff;padding:10px 14px;border-radius:8px;margin-top:12px;font-size:15px}
+.ok{border-left:4px solid var(--set);background:#f0fdf4;padding:10px 14px;border-radius:8px;margin-top:12px;font-size:15px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid #e5e7eb;text-align:left;vertical-align:top}
+th{background:#f1f5f9}
+th .en{font-weight:400}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:14px;margin-top:12px}
+.card{border:2px solid var(--c);border-radius:14px;padding:14px 16px;background:#fff;position:relative}
+.card .big{font-family:Consolas,monospace;font-size:34px;font-weight:800;color:var(--c);line-height:1;float:right;margin-left:12px}
+.card dl{margin:8px 0 0;display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:14px}
+.card dt{font-weight:700;color:var(--mute)}
+.card dd{margin:0}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:var(--c)}
+.old{text-decoration:line-through;color:var(--warn)}
+.arrow{color:var(--mute);font-weight:700}
+.tree{font-family:Consolas,monospace;font-size:14px;background:#f1f5f9;border-radius:10px;padding:10px 14px;white-space:pre-wrap;margin:8px 0 0}
+ol.key li{margin:10px 0;font-size:16px}
+.todo td:first-child{white-space:nowrap}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}.card dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+
+<h1>🪪 Kode Produk Baru Pebble — Panduan untuk Tim Indonesia
+<span class="en">New Pebble product code — guide for the Indonesia team</span></h1>
+<p class="sub">Versi final 2 Des 2026 (update 6 Des 2026) · Sumber: “Pebble品編（唯一碼(固定)+描述碼(彈性)）字典版Final”<br>
+<span class="en">Final version 2 Dec 2026 (updated 6 Dec 2026) · Source: Pebble product code dictionary (Final)</span></p>
+
+<div class="hero">📢 <b>Mulai sekarang, semua produk Indonesia memakai satu sistem kode yang sama dengan Taiwan.</b>
+Kode lama (SUT, GT, FDT, DM, dll.) tidak dipakai lagi untuk produk baru — kode lama hanya disimpan di kolom <b>“Kode Lama”</b> untuk pencarian.
+<span class="en">From now on, all Indonesian products use the same code system as Taiwan. Old codes (SUT, GT, FDT, DM, etc.) are no longer used for new products — they are kept only in the “Old Code” field for searching.</span></div>
+
+<!-- 1. Structure -->
+<section style="--c:var(--id)">
+<h2><span class="ic">🧩</span>1. Kode produk = 2 bagian<span class="en">The product code has 2 parts</span></h2>
+<p>Bayangkan seperti <b>KTP</b> dan <b>ciri-ciri fisik</b> seseorang.
+<span class="en">Think of it like a person’s ID card (KTP) plus their physical description.</span></p>
+
+<h3 style="--c:var(--id)">① Kode Utama (Kode Unik) = KTP — tetap, tidak pernah berubah</h3>
+<p class="en" style="margin:0">Main code (unique code) = ID card — fixed, never changes</p>
+<div class="code">
+<span style="background:#1e40af">OT<small>Material / kategori (2)</small></span>
+<span class="sep">-</span>
+<span style="background:#2563eb">035<small>Seri (3)</small></span>
+<span class="sep">-</span>
+<span style="background:#60a5fa">001<small>Nomor urut (3) · otomatis</small></span>
+</div>
+<ul>
+<li>Format: <b>Material 2 huruf – Seri 3 angka – Nomor urut 3 angka</b>, contoh <code>OT-035-001</code>.
+<span class="en">Format: material 2 letters – series 3 digits – running number 3 digits.</span></li>
+<li>Nomor urut dibuat <b>otomatis oleh sistem</b> dan hanya untuk membedakan; tidak punya arti kategori.
+<span class="en">The running number is issued automatically by the system and only makes the code unique; it carries no meaning.</span></li>
+<li>Setiap varian yang <b>stoknya dihitung terpisah</b> (ukuran / warna / model berbeda) mendapat nomor urut sendiri.
+<span class="en">Every variant whose stock is counted separately gets its own running number.</span></li>
+<li>Stock opname, QR code, Shopify — <b>semuanya memakai kode ini</b>.
+<span class="en">Stock count, QR codes and Shopify all use this code.</span></li>
+</ul>
+
+<h3 style="--c:var(--desc)">② Kode Deskripsi = ciri-ciri fisik — fleksibel, isi sesuai kebutuhan</h3>
+<p class="en" style="margin:0">Description code = physical appearance — flexible, fill in only what is needed</p>
+<div class="code">
+<span style="background:#6b21a8">OG<small>Warna (2)</small></span>
+<span class="sep">-</span>
+<span style="background:#9333ea">3P<small>Ukuran</small></span>
+<span class="sep">-</span>
+<span style="background:#a855f7">ID01<small>Version: supplier 2 + versi/warna 2</small></span>
+</div>
+<div class="scroll"><table>
+<tr><th>Bagian<span class="en">Part</span></th><th>Cara menulis<span class="en">How to write it</span></th></tr>
+<tr><td><b>Warna</b><span class="en">Colour</span></td><td>Tulis <b>warna rangka / kayu setelah finishing</b> (bukan warna kain bantal). Kayu memakai tabel warna yang sama dengan rangka aluminium, contoh <code>OG</code> natural, <code>DB</code> cokelat tua, <code>BN</code> kakao, <code>CF</code> kopi, <code>WH</code> putih.
+<span class="en">Write the colour of the frame / wood after finishing (not the cushion fabric). Wood shares the same colour table as aluminium frames.</span></td></tr>
+<tr><td><b>Ukuran</b><span class="en">Size</span></td><td>Tulis apa adanya: <code>1P</code> 1 dudukan, <code>2P</code>, <code>3P</code>, <code>FT</code> footstool, <code>RD</code> bulat, <code>SQ</code> kotak, atau angka cm seperti <code>180</code>.
+<span class="en">Write as it is: 1P single seat, 2P, 3P, FT footstool, RD round, SQ square, or a number in cm such as 180.</span></td></tr>
+<tr><td><b>Version</b></td><td><b>Kode supplier 2 huruf + 2 karakter</b>. Untuk Jepara: <code>ID01</code> = Jepara, versi 1; <code>ID02</code> = Jepara, versi 2.
+<span class="en">Supplier code (2 letters) + 2 characters. For Jepara: ID01 = Jepara, version 1.</span></td></tr>
+</table></div>
+
+<h3 style="--c:var(--self);margin-top:16px">③ Kolom lain (bukan bagian dari kode)</h3>
+<p class="en" style="margin:0">Other fields (not part of the code)</p>
+<ul>
+<li><b>Kode Lama</b> — kode Pilot / kode Indonesia lama, hanya untuk pencarian. <span class="en">Old Code — old Pilot / Indonesian code, for searching only.</span></li>
+<li><b>Catatan kecil</b> — permintaan khusus sekali saja (mis. “kedalaman +5 cm”). Jangan dimasukkan ke dalam kode. <span class="en">Small note — one-off custom requests (e.g. “depth +5 cm”). Never put these into the code.</span></li>
+<li><b>Spesifikasi pembelian</b> — cara produksi tetap (warna finishing, jumlah bantal, busa, dll.), otomatis muncul di PO. <span class="en">Purchase spec — the fixed way it is made; printed automatically on the PO.</span></li>
+</ul>
+</section>
+
+<!-- 2. The four Indonesian codes -->
+<section style="--c:var(--wood)">
+<h2><span class="ic">🪵</span>2. Empat kode material yang dipakai di Indonesia<span class="en">The four material codes used in Indonesia</span></h2>
+<p>Aturan baru: <b>satu jenis kayu = satu kode</b>. Gelap / terang / warna cat <b>tidak lagi</b> dipisah di kode material — semuanya ditulis di bagian <b>Warna</b> pada kode deskripsi.
+<span class="en">New rule: one wood species = one code. Dark / light / painted versions are no longer split into separate material codes — this goes into the Colour part of the description code.</span></p>
+
+<div class="grid4">
+
+<div class="card" style="--c:#b45309">
+<span class="big">OT</span>
+<h3>Jati Outdoor<span class="en" style="display:block">Outdoor Teak</span></h3>
+<p style="margin:4px 0 0">Furnitur jati untuk luar ruangan: sofa taman, kursi makan, meja, kursi lipat, bar.
+<span class="en">Teak furniture for outdoor use: garden sofas, dining chairs, tables, folding chairs, bar sets.</span></p>
+<dl>
+<dt>Kode lama<span class="en">Old codes</span></dt><dd><span class="old">SUT</span> <span class="old">GT</span> <span class="old">WPT</span> <span class="old">NT</span> <span class="old">TOT</span> <span class="arrow">→</span> <b>OT</b></dd>
+<dt>Contoh seri<span class="en">Series e.g.</span></dt><dd><code>032</code>–<code>038</code>, <code>079</code>–<code>082</code>, <code>098</code>–<code>101</code>, <code>147</code>–<code>156</code>, <code>164</code>–<code>166</code>, <code>183</code> (±29 seri)</dd>
+<dt>Contoh kode<span class="en">Example</span></dt><dd><code>OT-035-001</code> + <code>OG-3P-ID01</code><span class="en">teak sofa, series 035, natural colour, 3-seater, Jepara v1</span></dd>
+<dt>Catatan<span class="en">Note</span></dt><dd>Stok lama <b>GT</b> (jati acid-wash) tetap memakai kode GT sampai habis; produk baru yang sama memakai OT.
+<span class="en">Existing GT (acid-washed teak) stock keeps code GT until sold out; new units of the same item use OT.</span></dd>
+</dl>
+</div>
+
+<div class="card" style="--c:#a16207">
+<span class="big">IT</span>
+<h3>Jati Indoor<span class="en" style="display:block">Indoor Teak</span></h3>
+<p style="margin:4px 0 0">Furnitur jati untuk dalam ruangan: meja makan, kursi, lemari, meja panjang, meja geser.
+<span class="en">Teak furniture for indoor use: dining tables, chairs, cabinets, long tables, sliding tables.</span></p>
+<dl>
+<dt>Kode lama<span class="en">Old codes</span></dt><dd><span class="old">FDT</span> <span class="old">FDT-D</span> <span class="old">FDT-L</span> <span class="old">STW</span> <span class="old">GHT</span> <span class="old">BHT</span> <span class="old">HT</span> <span class="arrow">→</span> <b>IT</b></dd>
+<dt>Contoh seri<span class="en">Series e.g.</span></dt><dd><code>167</code>–<code>182</code> (±15 seri)</dd>
+<dt>Contoh kode<span class="en">Example</span></dt><dd><code>IT-174-001</code> + <code>DB-180-ID01</code><span class="en">indoor teak, series 174, dark brown finish, 180 cm, Jepara v1</span></dd>
+<dt>Catatan<span class="en">Note</span></dt><dd>FDT-D (gelap) dan FDT-L (terang) sekarang <b>satu kode IT</b>; gelap/terang ditulis di Warna (mis. <code>DB</code> / <code>OG</code>).
+<span class="en">FDT-D (dark) and FDT-L (light) are now one code IT; dark/light goes into Colour.</span></dd>
+</dl>
+</div>
+
+<div class="card" style="--c:#9f1239">
+<span class="big">MH</span>
+<h3>Mahoni<span class="en" style="display:block">Mahogany</span></h3>
+<p style="margin:4px 0 0">Semua furnitur kayu mahoni, apa pun warnanya.
+<span class="en">All mahogany furniture, whatever the colour.</span></p>
+<dl>
+<dt>Kode lama<span class="en">Old codes</span></dt><dd><span class="old">DM</span> <span class="old">LM</span> <span class="old">CM</span> <span class="arrow">→</span> <b>MH</b></dd>
+<dt>Seri<span class="en">Series</span></dt><dd>Belum ada seri yang terdaftar — <b>mohon bantu kelompokkan</b> (lihat bagian 5).
+<span class="en">No series registered yet — please help group them (see section 5).</span></dd>
+<dt>Contoh kode<span class="en">Example</span></dt><dd><code>MH-xxx-001</code> + <code>DB-2P-ID01</code></dd>
+<dt>Catatan<span class="en">Note</span></dt><dd>⚠️ <code>CM</code> sekarang berarti <b>alas payung semen</b>, bukan mahoni. Jangan pakai CM untuk mahoni lagi.
+<span class="en">⚠️ CM now means cement umbrella base, not mahogany. Do not use CM for mahogany any more.</span></dd>
+</dl>
+</div>
+
+<div class="card" style="--c:#374151">
+<span class="big">KM</span>
+<h3>Kayume<span class="en" style="display:block">Ironwood</span></h3>
+<p style="margin:4px 0 0">Kode baru untuk furnitur kayume (鐵力木).
+<span class="en">New code for ironwood furniture.</span></p>
+<dl>
+<dt>Kode lama<span class="en">Old codes</span></dt><dd>— (kode baru / new code)</dd>
+<dt>Seri<span class="en">Series</span></dt><dd>Belum ada seri — <b>mohon bantu kelompokkan</b>.
+<span class="en">No series yet — please help group them.</span></dd>
+<dt>Contoh kode<span class="en">Example</span></dt><dd><code>KM-xxx-001</code> + <code>OG-1P-ID01</code></dd>
+</dl>
+</div>
+
+</div>
+
+<div class="no">🚫 <b>Kode yang tidak boleh dipakai lagi:</b> <code>ST</code> (dulu jati / batu — sekarang dihapus), <code>SU</code>, dan semua kode lama di atas untuk produk <b>baru</b>.
+<span class="en">Codes that must no longer be used: ST (retired), SU, and all old codes above for new products.</span></div>
+<div class="tip">⚠️ <b>Hati-hati kode yang mirip:</b><br>
+• <code>IT</code> lama juga pernah dipakai untuk produk “industrial”. Itu hanya ada di kolom Kode Lama — <b>IT baru = Jati Indoor</b>.<br>
+• <code>OT</code> di <b>posisi pertama</b> = Jati Outdoor; <code>OT</code> sebagai <b>kode supplier</b> = “Lainnya”. Posisinya yang membedakan.
+<span class="en">Watch out for look-alike codes: the old IT was once used for “industrial” products — that only lives in the Old Code field; the new IT means Indoor Teak. OT in first position = Outdoor Teak; OT as a supplier code = “Other”. The position tells them apart.</span></div>
+</section>
+
+<!-- 3. Before / after -->
+<section style="--c:var(--dict)">
+<h2><span class="ic">🔄</span>3. Sebelum vs. sesudah<span class="en">Before vs. after</span></h2>
+<div class="scroll"><table>
+<tr><th>Situasi<span class="en">Situation</span></th><th>Dulu<span class="en">Before</span></th><th>Sekarang<span class="en">Now</span></th></tr>
+<tr><td>Jati outdoor, acid-wash<span class="en">Outdoor teak, acid-wash</span></td><td><code>GT…</code></td><td>Stok lama: tetap <code>GT</code>. Produk baru: <code>OT-seri-urut</code><span class="en">Old stock keeps GT; new items use OT</span></td></tr>
+<tr><td>Jati indoor gelap vs. terang<span class="en">Indoor teak dark vs. light</span></td><td><code>FDT-D</code> / <code>FDT-L</code> (2 kode)</td><td><b>1 kode</b> <code>IT-…</code>, warna di deskripsi: <code>DB</code> / <code>OG</code><span class="en">One code; colour in description</span></td></tr>
+<tr><td>Mahoni gelap / terang / warna<span class="en">Mahogany dark / light / coloured</span></td><td><code>DM</code> / <code>LM</code> / <code>CM</code></td><td><b>1 kode</b> <code>MH-…</code>, warna di deskripsi<span class="en">One code; colour in description</span></td></tr>
+<tr><td>Supplier</td><td>Ditulis di akhir kode<span class="en">At the end of the code</span></td><td>Di <b>Version</b>: <code>ID</code> = Jepara (mis. <code>ID01</code>)<span class="en">Inside Version: ID = Jepara</span></td></tr>
+<tr><td>Permintaan khusus<span class="en">Custom request</span></td><td>Kadang masuk ke kode<span class="en">Sometimes put in the code</span></td><td>Tulis di <b>Catatan kecil</b> / catatan PO<span class="en">Write in the small note / PO note</span></td></tr>
+</table></div>
+</section>
+
+<!-- 4. BOM -->
+<section style="--c:var(--bom)">
+<h2><span class="ic">🧾</span>4. BOM: rangka dari Indonesia + bantal dari Taiwan<span class="en">BOM: Indonesian frame + cushions made in Taiwan</span></h2>
+<p>BOM = “resep” produk gabungan. Rangka sofa jati dari Indonesia punya <b>kode sendiri</b>; bantal dudukan dijahit di Taiwan dan juga punya kode sendiri. Saat 1 sofa terjual, sistem otomatis mengurangi stok semua komponen.
+<span class="en">BOM = the “recipe” of a combined product. The teak frame from Indonesia has its own code; the seat cushion is sewn in Taiwan and also has its own code. When one sofa is sold, the system deducts each component automatically.</span></p>
+<div class="tree">Sofa jati 3 dudukan (dengan bantal) / 3-seat teak sofa
+ ├─ Rangka jati (Indonesia)  ×1   ← OT-…
+ ├─ Bantal dudukan 3P         ×1   ← dijahit di Taiwan / sewn in Taiwan
+ └─ Bantal kecil              ×3</div>
+<div class="tree">Set taman jati 5 pcs / 5-piece teak garden set   (2 level)
+ ├─ Sofa 3 dudukan ×1  → rangka + bantal + bantal kecil
+ ├─ Sofa 1 dudukan ×2  → rangka + bantal
+ ├─ Meja kopi      ×1
+ └─ Meja samping   ×1</div>
+<p class="note">Yang penting untuk tim Indonesia: <b>kirim dan beri kode rangka saja</b>; warna kain bantal tidak masuk ke kode rangka.
+<span class="en">What matters for the Indonesia team: ship and code the frame only; cushion fabric colour does not go into the frame code.</span></p>
+</section>
+
+<!-- 5. Ask for Arum -->
+<section style="--c:var(--set)">
+<h2><span class="ic">🙋</span>5. Bantuan yang kami perlukan dari tim Indonesia<span class="en">What we need from the Indonesia team</span></h2>
+<div class="scroll"><table class="todo">
+<tr><th>#</th><th>Tugas<span class="en">Task</span></th></tr>
+<tr><td>1</td><td>Cek setiap produk dan tentukan masuk <b>OT / IT / MH / KM</b>.<span class="en">Check each product and decide whether it is OT / IT / MH / KM.</span></td></tr>
+<tr><td>2</td><td>Kelompokkan produk <b>MH</b> dan <b>KM</b> ke dalam seri (model yang sama = satu seri), lalu kirim daftar nama modelnya agar kami beri kode seri 3 angka.<span class="en">Group MH and KM products into series (same model = one series) and send the model names so we can assign 3-digit series codes.</span></td></tr>
+<tr><td>3</td><td>Isi kolom <b>Kode Lama</b> dengan kode Indonesia yang dipakai sekarang, supaya bisa dicari.<span class="en">Fill in the Old Code field with the current Indonesian code so it stays searchable.</span></td></tr>
+<tr><td>4</td><td>Untuk warna finishing yang tidak ada di tabel warna, <b>beri tahu kami dulu</b> — jangan membuat kode warna sendiri.<span class="en">For finish colours not in the colour table, tell us first — don’t invent colour codes.</span></td></tr>
+</table></div>
+<div class="ok">📄 Kamus lengkap ada di Google Sheet: tab <code>1_材質碼</code> (material), <code>2_系列碼</code> (seri), <code>3_顏色碼</code> (warna), <code>4_尺寸碼</code> (ukuran), <code>5_供應商碼</code> (supplier).
+<span class="en">The full dictionary is in the Google Sheet tabs listed above.</span></div>
+</section>
+
+<!-- 6. Quick reference -->
+<section style="--c:var(--ink)">
+<h2><span class="ic">📋</span>6. Kode yang paling sering dipakai<span class="en">Most-used codes</span></h2>
+<div class="scroll"><table>
+<tr><th>Warna<span class="en">Colour</span></th><th>Ukuran<span class="en">Size</span></th><th>Supplier</th></tr>
+<tr><td>
+<code>OG</code> natural / natural<br>
+<code>DB</code> cokelat tua / dark brown<br>
+<code>BN</code> kakao / cocoa<br>
+<code>CF</code> kopi / coffee<br>
+<code>BC</code> hitam-cokelat / black-brown<br>
+<code>BK</code> hitam / black<br>
+<code>WH</code> putih / white<br>
+<code>GY</code> abu muda / light grey
+</td><td>
+<code>1P</code> 1 dudukan / 1-seater<br>
+<code>2P</code> 2 dudukan / 2-seater<br>
+<code>3P</code> 3 dudukan / 3-seater<br>
+<code>FT</code> footstool<br>
+<code>RD</code> bulat / round<br>
+<code>SQ</code> kotak / square<br>
+<code>OV</code> oval<br>
+angka = cm (mis. <code>180</code>)
+</td><td>
+<code>ID</code> Jepara (Indonesia)<br>
+<span class="note">Version = <code>ID</code> + 2 karakter, mis. <code>ID01</code>, <code>ID02</code></span>
+</td></tr>
+</table></div>
+</section>
+
+<section style="--c:var(--id)">
+<h2><span class="ic">📌</span>Cukup ingat 3 hal ini<span class="en">Just remember these 3 things</span></h2>
+<ol class="key">
+<li><b>Kode utama 8 karakter</b> (<code>OT-035-001</code>) = KTP produk, tidak pernah berubah.<span class="en">The 8-character main code is the product’s ID card and never changes.</span></li>
+<li><b>Kayu Indonesia hanya 4 kode:</b> <code>OT</code> jati outdoor, <code>IT</code> jati indoor, <code>MH</code> mahoni, <code>KM</code> kayume. Gelap/terang ditulis di Warna.<span class="en">Indonesian wood has only 4 codes; dark/light goes into Colour.</span></li>
+<li><b>Kode lama hanya untuk dicari</b> — produk baru selalu memakai kode baru.<span class="en">Old codes are only for searching — new products always use the new code.</span></li>
+</ol>
+</section>
+
+</main></body></html>
